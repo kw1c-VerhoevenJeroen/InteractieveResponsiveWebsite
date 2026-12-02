@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bootstrap | Margin & padding</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font: 18px Arial, sans-serif;
+            background: #f0f4f8;
+            color: #12304d
+        }
+
+        header {
+            background: #003b70;
+            color: white;
+            padding: 24px 5%;
+            border-bottom: 6px solid #e53935
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(24px, 4vw, 38px)
+        }
+
+        header p {
+            margin: 8px 0 0
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 12px #12304d12
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 0 0 12px
+        }
+
+        fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0 0 24px
+        }
+
+        legend {
+            font-weight: bold;
+            margin-bottom: 10px
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        button {
+            font: inherit;
+            border: 1px solid #9aafc2;
+            border-radius: 6px;
+            background: white;
+            color: #12304d;
+            padding: 10px 13px;
+            cursor: pointer
+        }
+
+        button[aria-pressed=true] {
+            background: #003b70;
+            color: white;
+            border-color: #003b70
+        }
+
+        button:focus-visible {
+            outline: 3px solid #e53935;
+            outline-offset: 2px
+        }
+
+        .stage {
+            background: #e9eef4;
+            border: 2px dashed #a0b2c4;
+            min-height: 270px;
+            display: grid;
+            place-items: center;
+            padding: 12px;
+            overflow: auto
+        }
+
+        .margin {
+            background: #ffcf91;
+            display: inline-block
+        }
+
+        .padding {
+            background: #b9dfba;
+            border: 2px solid #003b70
+        }
+
+        .content {
+            background: #003b70;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-weight: bold;
+            min-width: 140px
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 16px 0;
+            font-size: 15px
+        }
+
+        .swatch {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            vertical-align: middle;
+            margin-right: 5px;
+            border: 1px solid #999
+        }
+
+        pre {
+            background: #102b49;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 10px 0
+        }
+
+        #classname {
+            font-size: 32px;
+            font-weight: bold;
+            color: #003b70
+        }
+
+        #explain {
+            line-height: 1.5
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 15px
+        }
+
+        td,
+        th {
+            padding: 7px;
+            border-bottom: 1px solid #ddd;
+            text-align: left
+        }
+
+        .note {
+            font-size: 14px;
+            color: #52677b
+        }
+
+        @media(max-width:760px) {
+            main {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section aria-label="Instellingen">
+            <fieldset>
+                <legend>1. Kies het type ruimte</legend>
+                <div class="choices" id="type"></div>
+            </fieldset>
+            <fieldset>
+                <legend>2. Kies de richting</legend>
+                <div class="choices" id="side"></div>
+            </fieldset>
+            <fieldset>
+                <legend>3. Kies de grootte</legend>
+                <div class="choices" id="size"></div>
+            </fieldset>
+        </section>
+        <section>
+            <h2>Live resultaat</h2>
+            <div id="classname" aria-live="polite"></div>
+            <p id="explain"></p>
+            <div class="stage">
+                <div class="margin" id="margin">
+                    <div class="padding" id="padding">
+                        <div class="content">Digital Solutions</div>
+                    </div>
+                </div>
+            </div>
+            <div class="legend"><span><i class="swatch" style="background:#ffcf91"></i>Margin
+                    (buitenruimte)</span><span><i class="swatch" style="background:#b9dfba"></i>Padding
+                    (binnenruimte)</span><span><i class="swatch" style="background:#003b70"></i>Inhoud</span></div>
+            <h2>Bijbehorende CSS</h2>
+            <pre id="css"></pre>
+            <p class="note">De demo simuleert de standaard Bootstrap 5 spacing-classes in een links-naar-rechts
+                leesrichting. Werkt ook offline.</p>
+        </section>
+    </main>
+    <script>
+        const state = { type: 'p', side: 'y', size: '3' }; const values = [0, .25, .5, 1, 1.5, 3]; const directions = { '': ['top', 'right', 'bottom', 'left'], t: ['top'], b: ['bottom'], s: ['left'], e: ['right'], x: ['left', 'right'], y: ['top', 'bottom'] }; const names = { '': 'alle vier de kanten', t: 'boven', b: 'onder', s: 'links (start)', e: 'rechts (end)', x: 'links en rechts', y: 'boven en onder' }; const groups = { type: [['p', 'Padding'], ['m', 'Margin']], side: [['', 'Alle'], ['t', 't · Boven'], ['b', 'b · Onder'], ['s', 's · Links'], ['e', 'e · Rechts'], ['x', 'x · Horizontaal'], ['y', 'y · Verticaal']], size: values.map((v, i) => [String(i), String(i)]) }; for (const [key, items] of Object.entries(groups)) { for (const [v, label] of items) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.value = v; b.addEventListener('click', () => { state[key] = v; render() }); document.getElementById(key).append(b) } } document.getElementById('scale').innerHTML = values.map((v, i) => `<tr><td>${i}</td><td>${v}</td><td>${v * 16}</td></tr>`).join(''); function render() { for (const key of Object.keys(groups)) for (const b of document.getElementById(key).children) b.setAttribute('aria-pressed', String(b.dataset.value === state[key])); const prop = state.type === 'p' ? 'padding' : 'margin', v = values[Number(state.size)], sides = directions[state.side]; document.getElementById('classname').textContent = state.type + state.side + '-' + state.size; document.getElementById('explain').textContent = `${prop === 'padding' ? 'Binnenruimte' : 'Buitenruimte'}: ${names[state.side]} — ${v} rem (${v * 16} px).`; const m = document.getElementById('margin'), p = document.getElementById('padding'); m.style.padding = '0'; p.style.padding = '0'; for (const side of sides) (prop === 'margin' ? m : p).style.setProperty('padding-' + side, v + 'rem'); document.getElementById('css').textContent = state.side === '' ? `${prop}: ${v}rem;` : sides.map(side => `${prop}-${side}: ${v}rem;`).join('\n'); } render();</script>
+</body>
+
+</html>
